@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Redington &amp; AWS | RAPID Fundings Calculator</title>
+<meta charset="utf-8"/>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9fafb;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(90deg, #ff9900, #232f3e);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #232f3e;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #b7e4c7;
+        }
+        .green-cell {
+            background-color: #d4f7d4;
+        }
+        .locked-cell {
+            background-color: #f2f2f2;
+        }
+        input[type="number"] {
+            width: 80px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            background-color: #ff9900;
+            color: #232f3e;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #232f3e;
+            color: white;
+        }
+        #summaryPopup {
+            display: none;
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -30%);
+            background-color: white;
+            padding: 30px;
+            border: 2px solid #232f3e;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+        .playbook {
+            background-color: #eef;
+            padding: 15px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body><div style="position:sticky; top:0; background:#fff; padding:8px 0; font-size:12px;"><a href="#play" style="color:#2563eb; text-decoration:none;">Jump to Play Section</a></div><section id="play" style="margin:24px 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+<h3 style="margin:0 0 12px; font-size:20px; color:#111827;">Play ▸ Program Metrics</h3>
+<div class="metrics-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
+<div class="card" style="background:linear-gradient(180deg,#F9FAFB,#FFFFFF); border:1px solid #E5E7EB; border-radius:10px; padding:16px;">
+<div style="font-size:12px; letter-spacing:.02em; text-transform:uppercase; color:#6B7280;">Partner Engagement YoY</div>
+<div style="display:flex; align-items:baseline; gap:8px;">
+<div style="font-size:34px; font-weight:700; color:#0ea5e9;">2×</div>
+</div>
+<div style="font-size:13px; color:#374151;">Partners doubled from 3,200 to 6,700+</div>
+</div>
+<div class="card" style="background:linear-gradient(180deg,#F9FAFB,#FFFFFF); border:1px solid #E5E7EB; border-radius:10px; padding:16px;">
+<div style="font-size:12px; letter-spacing:.02em; text-transform:uppercase; color:#6B7280;">Revenue Growth</div>
+<div style="display:flex; align-items:baseline; gap:8px;">
+<div style="font-size:34px; font-weight:700; color:#22c55e;">114%</div>
+</div>
+<div style="font-size:13px; color:#374151;">YoY increase in partner revenue</div>
+</div>
+<div class="card" style="background:linear-gradient(180deg,#F9FAFB,#FFFFFF); border:1px solid #E5E7EB; border-radius:10px; padding:16px;">
+<div style="font-size:12px; letter-spacing:.02em; text-transform:uppercase; color:#6B7280;">Faster Sales Cycle</div>
+<div style="display:flex; align-items:baseline; gap:8px;">
+<div style="font-size:34px; font-weight:700; color:#f97316;">50% ↓</div>
+</div>
+<div style="font-size:13px; color:#374151;">Time-to-first-sale reduced</div>
+</div>
+<div class="card" style="background:linear-gradient(180deg,#F9FAFB,#FFFFFF); border:1px solid #E5E7EB; border-radius:10px; padding:16px;">
+<div style="font-size:12px; letter-spacing:.02em; text-transform:uppercase; color:#6B7280;">Max Incentive</div>
+<div style="display:flex; align-items:baseline; gap:8px;">
+<div style="font-size:34px; font-weight:700; color:#8b5cf6;">$63K</div>
+</div>
+<div style="font-size:13px; color:#374151;">Total per distributor seller</div>
+</div>
+</div>
+<h4 style="margin:24px 0 8px; font-size:16px; color:#111827;">RAPID Motions Summary</h4>
+<div style="overflow:auto;">
+<table style="width:100%; border-collapse:separate; border-spacing:0; font-size:14px;">
+<thead>
+<tr>
+<th style="text-align:left; padding:10px 12px; background:#F3F4F6; color:#374151; border:1px solid #E5E7EB;">Motion</th>
+<th style="text-align:left; padding:10px 12px; background:#F3F4F6; color:#374151; border:1px solid #E5E7EB;">Focus</th>
+<th style="text-align:right; padding:10px 12px; background:#F3F4F6; color:#374151; border:1px solid #E5E7EB;">Max Incentive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:10px 12px; border:1px solid #E5E7EB;">GTM Ready</td>
+<td style="padding:10px 12px; border:1px solid #E5E7EB;">Enablement &amp; Validation</td>
+<td style="padding:10px 12px; border:1px solid #E5E7EB; text-align:right;">$30,000</td>
+</tr>
+<tr>
+<td style="padding:10px 12px; border:1px solid #E5E7EB;">Activate</td>
+<td style="padding:10px 12px; border:1px solid #E5E7EB;">Customer &amp; MRR Growth</td>
+<td style="padding:10px 12px; border:1px solid #E5E7EB; text-align:right;">$25,000</td>
+</tr>
+<tr>
+<td style="padding:10px 12px; border:1px solid #E5E7EB;">Grow</td>
+<td style="padding:10px 12px; border:1px solid #E5E7EB;">Advanced Tier &amp; Specialization</td>
+<td style="padding:10px 12px; border:1px solid #E5E7EB; text-align:right;">$8,000</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td colspan="3" style="padding:10px 12px; border:1px solid #E5E7EB; background:#FAFAFA; color:#6B7280; font-size:12px;">
+            Hint: Combine motions to reach the <strong style="color:#111827;">$63K</strong> max per distributor seller.
+          </td>
+</tr>
+</tfoot>
+</table>
+</div>
+</section>
+
+<header>
+<h1>Redington &amp; AWS | RAPID Fundings Calculator</h1>
+</header>
+<div class="container">
+<h2>Enter Partner Details</h2>
+<form id="calculatorForm">
+<table>
+<tr>
+<th>Milestone</th>
+<th>Number of partners</th>
+<th>Minimum number of customers</th>
+<th>Minimum MRR</th>
+<th>Partner Solution Finder listing</th>
+<th>Technical Validation</th>
+<th>Advanced</th>
+<th>Accelerator Payout</th>
+<th>Total RAPID Funding</th>
+</tr>
+<tr>
+<td>Build</td>
+<td class="green-cell"><input id="B3" type="number" value=""/></td>
+<td class="locked-cell"><input readonly="" type="number" value="3"/></td>
+<td class="locked-cell"><input readonly="" type="number" value="1500"/></td>
+<td class="locked-cell"><input id="E3" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="F3" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="G3" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="H3" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="I3" readonly="" type="number" value=""/></td>
+</tr>
+<tr>
+<td>Go-To-Market</td>
+<td class="green-cell"><input id="B4" type="number" value=""/></td>
+<td class="locked-cell"><input readonly="" type="number" value="10"/></td>
+<td class="locked-cell"><input readonly="" type="number" value="10000"/></td>
+<td class="locked-cell"><input id="E4" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="F4" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="G4" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="H4" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="I4" readonly="" type="number" value=""/></td>
+</tr>
+<tr>
+<td>Sell</td>
+<td class="green-cell"><input id="B5" type="number" value=""/></td>
+<td class="locked-cell"><input readonly="" type="number" value="15"/></td>
+<td class="locked-cell"><input readonly="" type="number" value="15000"/></td>
+<td class="green-cell"><input id="E5" type="number" value=""/></td>
+<td class="locked-cell"><input id="F5" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="G5" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="H5" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="I5" readonly="" type="number" value=""/></td>
+</tr>
+<tr>
+<td>Grow</td>
+<td class="green-cell"><input id="B6" type="number" value=""/></td>
+<td class="locked-cell"><input readonly="" type="number" value="20"/></td>
+<td class="locked-cell"><input readonly="" type="number" value="20000"/></td>
+<td class="locked-cell"><input id="E6" readonly="" type="number" value=""/></td>
+<td class="green-cell"><input id="F6" type="number" value=""/></td>
+<td class="locked-cell"><input id="G6" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="H6" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="I6" readonly="" type="number" value=""/></td>
+</tr>
+<tr>
+<td></td>
+<td class="green-cell"><input id="B7" type="number" value=""/></td>
+<td class="locked-cell"><input readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input readonly="" type="number" value="Total payout "/></td>
+<td class="locked-cell"><input id="E7" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="F7" readonly="" type="number" value=""/></td>
+<td class="green-cell"><input id="G7" type="number" value=""/></td>
+<td class="locked-cell"><input id="H7" readonly="" type="number" value=""/></td>
+<td class="locked-cell"><input id="I7" readonly="" type="number" value=""/></td>
+</tr>
+</table>
+<button onclick="calculateFunding()" type="button">Calculate</button>
+<button onclick="resetForm()" type="button">Reset</button>
+<div id="totalFunding"><strong>Total RAPID Funding:</strong> $0</div>
+</form>
+<div class="playbook">
+<h3>Redington Internal Playbook: AWS RAPID 2025</h3>
+<pre>{playbook_text}</pre>
+</div>
+</div>
+<div id="overlay"></div>
+<div id="summaryPopup">
+<h2>Summary</h2>
+<p id="popupText"></p>
+<button onclick="closePopup()">Close</button>
+</div>
+<script>
+        function calculateFunding() {
+            let total = 0;
+            let H5 = (parseFloat(document.getElementById("E5").value) || 0) * 2000;
+            let H6 = (parseFloat(document.getElementById("F6").value) || 0) * 3000;
+            let H7 = (parseFloat(document.getElementById("G7").value) || 0) * 5000;
+            document.getElementById("H5").value = H5;
+            document.getElementById("H6").value = H6;
+            document.getElementById("H7").value = H7;
+
+            let I3 = (parseFloat(document.getElementById("B3").value) || 0) * 500;
+            let I4 = (parseFloat(document.getElementById("B4").value) || 0) * 1500;
+            let I5 = (parseFloat(document.getElementById("B5").value) || 0) * 5000 + H5;
+            let I6 = (parseFloat(document.getElementById("B6").value) || 0) * 6000 + H6;
+            let I7 = (parseFloat(document.getElementById("B7").value) || 0) * 12000 + H7;
+            document.getElementById("I3").value = I3;
+            document.getElementById("I4").value = I4;
+            document.getElementById("I5").value = I5;
+            document.getElementById("I6").value = I6;
+            document.getElementById("I7").value = I7;
+
+            total = I3 + I4 + I5 + I6 + I7;
+            document.getElementById("totalFunding").innerHTML = "<strong>Total RAPID Funding:</strong> $" + total.toLocaleString();
+
+            document.getElementById("popupText").innerText = "Your total RAPID Funding is $" + total.toLocaleString();
+            document.getElementById("overlay").style.display = "block";
+            document.getElementById("summaryPopup").style.display = "block";
+        }
+
+        function closePopup() {
+            document.getElementById("overlay").style.display = "none";
+            document.getElementById("summaryPopup").style.display = "none";
+        }
+
+        function resetForm() {
+            let ids = ["B3","B4","B5","B6","B7","E5","F6","G7","H5","H6","H7","I3","I4","I5","I6","I7"];
+            ids.forEach(id => {
+                document.getElementById(id).value = "";
+            });
+            document.getElementById("totalFunding").innerHTML = "<strong>Total RAPID Funding:</strong> $0";
+        }
+    </script>
+</body>
+</html>
